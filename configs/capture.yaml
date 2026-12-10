@@ -1,0 +1,25 @@
+fps: 20
+
+# Fast reflexive stream (exact 1/10 downsample of 2560x1440)
+fast_width: 256
+fast_height: 144
+fast_jpeg_quality: 80
+
+# High-res HUD / text / menu keyframe stream (exact 1/2 downsample of 2560x1440)
+hq_width: 1280
+hq_height: 720
+hq_jpeg_quality: 90
+hq_fps: 2.0                 # Steady heartbeat (every 10 frames = 500 ms)
+hq_max_fps: 5.0             # Cap when bonus event triggers fire (hotbar swap / GUI click)
+
+# Target window ("Minecraft" substring) & fallback monitor
+window_title: "Minecraft"
+monitor_index: 1
+
+# Long-session safety & auto-segmentation
+output_dir: "data/raw"
+segment_seconds: 300        # Roll over to a fresh .h5 every 5 min (~140-200 MB/segment)
+pause_when_unfocused: true  # Auto-pause when Alt-Tabbed out of Minecraft
+min_free_gb: 20.0           # Stop cleanly if NVMe free space drops below this threshold
+minecraft_log_path: "auto"  # "auto" tails %APPDATA%\.minecraft\logs\latest.log if present
+chunk_frames: 32

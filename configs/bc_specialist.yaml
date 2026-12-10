@@ -1,0 +1,44 @@
+# Phase 2 Behavioral Cloning config for Specialist #1 (Voidgloom Seraph)
+manifest_path: "data/index/manifest.json"
+checkpoint_dir: "checkpoints/voidgloom_bc"
+
+# Auto-relevance manifest filter
+score_field: "voidgloom_score"
+min_score: 0.50
+
+# Dual-stream input sizes
+fast_width: 256
+fast_height: 144
+seq_len: 32
+stride: 16
+val_fraction: 0.15
+
+# Mouse signed-log discretization (21 bins: -10..0..+10)
+mouse_num_bins: 21
+mouse_max_delta: 250.0
+mouse_mu: 20.0
+
+# SpecialistPolicy (~15.5M params)
+embed_dim: 512
+hud_embed_dim: 128
+gru_hidden_dim: 512
+gru_layers: 2
+dropout: 0.1
+
+# Training (bf16 mixed precision on RX 9070 XT)
+epochs: 20
+batch_size: 8
+num_workers: 0
+lr: 3.0e-4
+weight_decay: 1.0e-2
+grad_clip: 1.0
+use_bf16: true
+
+# Loss balancing
+mouse_loss_weight: 1.0
+mouse_label_smoothing: 0.05
+keys_loss_weight: 3.0
+keys_pos_weight: 3.0
+mouse_btn_loss_weight: 2.0
+mouse_btn_pos_weight: 2.0
+recovery_frame_weight: 2.5

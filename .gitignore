@@ -1,0 +1,59 @@
+# Virtual environments
+.venv/
+venv/
+env/
+.conda/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local environment overrides (e.g., HIP_VISIBLE_DEVICES)
+.env
+.env.*
+
+# Datasets, recordings, and raw captures (keep on local NVMe only)
+data/
+datasets/
+recordings/
+raw_captures/
+*.npy
+*.npz
+*.h5
+*.hdf5
+*.parquet
+*.zarr/
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.tar
+*.tar.gz
+*.zip
+
+# Model checkpoints, weights, and experiment logs
+checkpoints/
+weights/
+runs/
+logs/
+wandb/
+mlruns/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+
+# OS and IDE noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

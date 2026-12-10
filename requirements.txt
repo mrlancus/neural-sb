@@ -1,0 +1,14 @@
+# NOTE: Install PyTorch + ROCm separately first via AMD's whl-multi-arch index
+# so gfx1201 wheels are never overwritten by default PyPI CUDA/CPU packages.
+
+numpy>=2.0.0
+pyyaml>=6.0.2
+tqdm>=4.66.0
+python-dotenv>=1.0.1
+psutil>=6.0.0
+pytest>=8.3.0
+
+# Phase 1: Windows screen capture, fast downscaling, and chunked NVMe storage
+mss>=9.0.1
+opencv-python>=4.10.0
+h5py>=3.12.0
